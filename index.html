@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Gilmaria — A beleza de compartilhar a vida</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #101514;
+    --bg-light: #18201e;
+    --gold: #d6b982;
+    --cream: #eee9df;
+    --muted: #aaa99f;
+    --green: #657c6c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .12;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, .serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+}
+
+p {
+    line-height: 1.9;
+}
+
+.audio-button {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 20;
+    border: 1px solid rgba(214,185,130,.5);
+    background: rgba(16,21,20,.8);
+    color: var(--gold);
+    padding: 11px 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    transition: .3s;
+}
+
+.audio-button:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 25px;
+    position: relative;
+    background:
+        linear-gradient(to bottom, rgba(10,15,14,.48), rgba(10,15,14,.8)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg), transparent 35%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 105px);
+    line-height: .95;
+    margin-bottom: 30px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero p {
+    color: #e1ded5;
+    font-size: 15px;
+    max-width: 520px;
+    margin: auto;
+    font-weight: 300;
+}
+
+.scroll {
+    margin-top: 75px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: floating 2s infinite ease-in-out;
+}
+
+@keyframes floating {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(9px); }
+}
+
+section {
+    padding: 110px 25px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.05;
+    margin-bottom: 30px;
+}
+
+.section-title em {
+    color: var(--gold);
+}
+
+.intro {
+    text-align: center;
+    background: var(--bg);
+}
+
+.intro p {
+    max-width: 700px;
+    margin: 0 auto 18px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.friendship {
+    background: var(--bg-light);
+}
+
+.friendship-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.friendship-image {
+    height: 510px;
+    background:
+        linear-gradient(to top, rgba(0,0,0,.2), transparent),
+        url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85") center/cover;
+    border-radius: 3px;
+}
+
+.friendship-text p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.friendship-text .highlight {
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.5;
+    margin: 30px 0;
+}
+
+.image-section {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 25px;
+    background:
+        linear-gradient(rgba(10,15,14,.55), rgba(10,15,14,.75)),
+        url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85") center/cover fixed;
+}
+
+.image-section .quote {
+    max-width: 750px;
+    font-size: clamp(30px, 5vw, 50px);
+    line-height: 1.3;
+}
+
+.image-section .quote span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.moments {
+    text-align: center;
+}
+
+.moments-intro {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 65px;
+    text-align: left;
+}
+
+.card {
+    padding: 30px 25px;
+    background: var(--bg-light);
+    border: 1px solid rgba(214,185,130,.12);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(214,185,130,.45);
+}
+
+.card-number {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    font-size: 27px;
+    margin-bottom: 14px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.life {
+    background: var(--bg-light);
+    text-align: center;
+}
+
+.life p {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.life .emphasis {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    line-height: 1.4;
+    margin: 35px auto;
+}
+
+.gallery-section {
+    text-align: center;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    grid-template-rows: 220px 220px;
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.82);
+    transition: .5s;
+}
+
+.gallery img:hover {
+    filter: brightness(1);
+    transform: scale(1.015);
+}
+
+.gallery img:first-child {
+    grid-row: span 2;
+}
+
+.final {
+    text-align: center;
+    background:
+        linear-gradient(rgba(10,15,14,.65), rgba(10,15,14,.85)),
+        url("https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=2000&q=85") center/cover;
+    padding: 150px 25px;
+}
+
+.final-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.final h2 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin-bottom: 30px;
+}
+
+.final h2 em {
+    color: var(--gold);
+}
+
+.final p {
+    color: #d4d1c9;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.signature {
+    margin-top: 55px;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-style: italic;
+}
+
+footer {
+    background: #0b100f;
+    text-align: center;
+    padding: 28px;
+    color: #777b74;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+    section {
+        padding: 85px 22px;
+    }
+
+    .friendship-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .friendship-image {
+        height: 350px;
+        order: 2;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 190px 160px;
+    }
+
+    .gallery img:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .image-section {
+        background-attachment: scroll;
+    }
+
+    .audio-button {
+        top: 14px;
+        right: 14px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="audio" src="audio.mp3" preload="auto"></audio>
+
+<button class="audio-button" id="audioButton" onclick="reproduzirAudio()">
+    ♫ Ouvir música
+</button>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Uma pequena homenagem</div>
+
+        <h1>Para <span>Gilmaria.</span></h1>
+
+        <p>
+            Sobre a vida, as lembranças e a sorte de encontrar pessoas
+            que tornam nossa caminhada muito mais bonita.
+        </p>
+
+        <div class="scroll">Continue lendo ↓</div>
+    </div>
+</header>
+
+<section class="intro">
+    <div class="container reveal">
+        <div class="section-label">Antes de tudo</div>
+
+        <h2 class="section-title">
+            A vida é feita de <em>encontros.</em>
+        </h2>
+
+        <p>
+            Às vezes, passamos tanto tempo tentando descobrir o sentido
+            da vida que esquecemos de aproveitar aquilo que acontece
+            enquanto procuramos.
+        </p>
+
+        <p>
+            Esquecemos das conversas sem hora para terminar, das risadas
+            inesperadas, das brincadeiras sem sentido e das pessoas
+            que, sem perceber, fazem nossos dias melhores.
+        </p>
+
+        <p>
+            Talvez uma das partes mais bonitas de existir seja justamente
+            essa: não precisar viver tudo sozinho.
+        </p>
+    </div>
+</section>
+
+<section class="friendship">
+    <div class="container friendship-content">
+        <div class="friendship-image reveal"></div>
+
+        <div class="friendship-text reveal">
+            <div class="section-label">Sobre amizade</div>
+
+            <h2 class="section-title">
+                Algumas pessoas tornam tudo <em>mais leve.</em>
+            </h2>
+
+            <p>
+                Amizade é uma dessas coisas que não precisam de grandes
+                explicações. Ela aparece nos detalhes, nas conversas
+                aleatórias, nas brincadeiras repetidas e até nos
+                silêncios que não precisam ser preenchidos.
+            </p>
+
+            <p>
+                É ter alguém com quem compartilhar uma notícia,
+                contar uma história, reclamar de alguma coisa ou
+                simplesmente rir de algo que talvez ninguém mais
+                entenderia.
+            </p>
+
+            <div class="highlight">
+                "No fim, algumas das melhores lembranças não são
+                sobre o lugar onde estivemos, mas sobre quem estava
+                ao nosso lado."
+            </div>
+
+            <p>
+                E isso é algo que merece ser valorizado.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="image-section">
+    <div class="container reveal">
+        <div class="quote serif">
+            A vida não precisa ser extraordinária todos os dias.
+            Às vezes, basta ter pessoas especiais para tornar
+            os dias <span>comuns inesquecíveis.</span>
+        </div>
+    </div>
+</section>
+
+<section class="moments">
+    <div class="container">
+        <div class="reveal">
+            <div class="section-label">Pequenas coisas</div>
+
+            <h2 class="section-title">
+                O que realmente <em>fica?</em>
+            </h2>
+
+            <p class="moments-intro">
+                O tempo passa, os dias mudam e muita coisa acaba ficando
+                para trás. Mas existem pequenos momentos que encontram
+                um jeito de permanecer conosco.
+            </p>
+        </div>
+
+        <div class="cards">
+            <div class="card reveal">
+                <div class="card-number">01</div>
+                <h3>As risadas</h3>
+                <p>
+                    Aquelas que começam por qualquer motivo e acabam
+                    se tornando histórias que serão lembradas por muito
+                    tempo.
+                </p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-number">02</div>
+                <h3>As conversas</h3>
+                <p>
+                    Desde os assuntos mais profundos até as coisas
+                    completamente aleatórias. Tudo tem seu valor quando
+                    existe alguém disposto a ouvir.
+                </p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-number">03</div>
+                <h3>A companhia</h3>
+                <p>
+                    Porque existem pessoas cuja presença já é suficiente
+                    para transformar um dia qualquer em algo especial.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="life">
+    <div class="container reveal">
+        <div class="section-label">Uma reflexão</div>
+
+        <h2 class="section-title">
+            Sobre o tempo e a <em>vida.</em>
+        </h2>
+
+        <p>
+            Talvez nunca saibamos exatamente o que o futuro reserva.
+            Existem caminhos que ainda não conhecemos, sonhos que
+            ainda vamos descobrir e momentos que sequer imaginamos
+            que um dia viveremos.
+        </p>
+
+        <p>
+            Algumas fases serão tranquilas, outras exigirão mais
+            paciência. Haverá dias em que tudo parecerá estar no lugar
+            e outros em que será necessário encontrar forças para
+            continuar caminhando.
+        </p>
+
+        <p>
+            Mas não deixe que a pressa de chegar a algum lugar faça
+            você esquecer de aproveitar o caminho. Celebre as pequenas
+            conquistas, permita-se rir, conheça lugares, faça planos
+            e, principalmente, esteja presente nos momentos que
+            realmente importam.
+        </p>
+
+        <div class="emphasis">
+            "A vida acontece enquanto construímos nossas lembranças.
+            Que nunca faltem motivos para criar novas histórias."
+        </div>
+
+        <p>
+            E que, no meio de tantas mudanças, sempre existam pessoas
+            com quem possamos compartilhar um pouco dessa jornada.
+        </p>
+    </div>
+</section>
+
+<section class="gallery-section">
+    <div class="container reveal">
+        <div class="section-label">Fragmentos de beleza</div>
+
+        <h2 class="section-title">
+            Que a vida seja cheia de <em>bons momentos.</em>
+        </h2>
+
+        <p class="moments-intro">
+            Que existam novos lugares para conhecer, histórias para
+            contar, motivos para sorrir e pessoas especiais para
+            compartilhar tudo isso.
+        </p>
+
+        <div class="gallery">
+            <img src="img1">
+            <img src="img2">
+            <img src="img3">
+    </div>
+</section>
+
+<section class="final">
+    <div class="final-content reveal">
+        <div class="section-label">Para você, Gilmaria</div>
+
+        <h2>
+            Que nunca faltem motivos para <em>sorrir.</em>
+        </h2>
+
+        <p>
+            Que você tenha coragem para perseguir seus sonhos,
+            tranquilidade para apreciar as pequenas coisas e sabedoria
+            para reconhecer a beleza dos momentos simples.
+        </p>
+
+        <p>
+            Que a vida lhe surpreenda de maneiras bonitas, que os dias
+            difíceis não façam você esquecer dos bons e que nunca faltem
+            pessoas com quem compartilhar suas conquistas, suas histórias
+            e suas risadas.
+        </p>
+
+        <p>
+            Esta é apenas uma pequena lembrança de que sua presença
+            faz parte de histórias e momentos que merecem ser valorizados.
+        </p>
+
+        <p>
+            Afinal, entre tantas coisas que a vida pode nos oferecer,
+            encontrar boas amizades é, sem dúvida, uma delas.
+        </p>
+
+        <div class="signature">
+            Com carinho,<br>
+            Michelle e Radjanio.
+        </div>
+    </div>
+</section>
+
+<footer>
+    FEITO COM CARINHO · PARA GILMARIA
+</footer>
+
+<script>
+const audio = document.getElementById("audio");
+const audioButton = document.getElementById("audioButton");
+
+function reproduzirAudio() {
+    if (audio.paused) {
+        audio.play().then(() => {
+            audioButton.textContent = "♫ Pausar música";
+        }).catch(() => {
+            audioButton.textContent = "♫ Tentar novamente";
+        });
+    } else {
+        audio.pause();
+        audioButton.textContent = "♫ Ouvir música";
+    }
+}
+
+audio.addEventListener("ended", () => {
+    audioButton.textContent = "♫ Ouvir novamente";
+});
+
+window.addEventListener("load", () => {
+    audio.play().then(() => {
+        audioButton.textContent = "♫ Pausar música";
+    }).catch(() => {
+        audioButton.textContent = "♫ Ouvir música";
+    });
+});
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>

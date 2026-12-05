@@ -506,12 +506,14 @@ footer span {
 
 <body>
 
-<audio id="audio" preload="none" loop playsinline>
-    <source src="somewhereonlyweknow.mp3">
+<!-- MÚSICA: REPRODUÇÃO SOMENTE MANUAL -->
+
+<audio id="audio" preload="none" loop>
+    <source src="somewhereonlyweknow.mp3" type="audio/mpeg">
 </audio>
 
 <button class="audio-button" id="audioButton" type="button">
-    ♫ Ouvir música
+    ♫ Tocar música
 </button>
 
 <!-- ABERTURA -->
@@ -855,39 +857,59 @@ footer span {
 </footer>
 
 <script>
-// MÚSICA
+// MÚSICA: SOMENTE REPRODUÇÃO MANUAL
 
 const audio = document.getElementById('audio');
 const audioButton = document.getElementById('audioButton');
 
+// Nenhuma reprodução automática é iniciada.
+// A música só toca após o clique no botão.
+
 audioButton.addEventListener('click', async () => {
+
     if (audio.paused) {
+
         try {
             await audio.play();
             audioButton.textContent = '♫ Pausar música';
+
         } catch (error) {
-            audioButton.textContent = 'Não foi possível reproduzir';
-            console.error('Erro ao reproduzir áudio:', error);
+            console.error('Erro ao reproduzir música:', error);
+            audioButton.textContent = '♫ Tentar novamente';
         }
+
     } else {
+
         audio.pause();
-        audioButton.textContent = '♫ Ouvir música';
+        audioButton.textContent = '♫ Tocar música';
+
     }
+
 });
 
-audio.addEventListener('ended', () => {
-    audioButton.textContent = '♫ Ouvir música';
+// Atualiza o botão caso a reprodução seja interrompida.
+
+audio.addEventListener('pause', () => {
+    audioButton.textContent = '♫ Tocar música';
+});
+
+audio.addEventListener('play', () => {
+    audioButton.textContent = '♫ Pausar música';
 });
 
 // ANIMAÇÕES AO ROLAR A PÁGINA
 
 const observer = new IntersectionObserver((entries) => {
+
     entries.forEach(entry => {
+
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
             observer.unobserve(entry.target);
         }
+
     });
+
 }, {
     threshold: 0.12
 });

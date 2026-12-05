@@ -1,16 +1,20 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para Gilmaria — Uma caminhada especial</title>
+<meta name="theme-color" content="#f4efe5">
+
+<title>Para Gilmaria | Uma caminhada especial</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
     --paper: #f4efe5;
     --paper-dark: #e9e1d2;
@@ -18,7 +22,6 @@
     --green: #788a73;
     --green-dark: #53654f;
     --rust: #b77b60;
-    --blue: #aabac0;
     --muted: #77766d;
     --white: #fffdf7;
 }
@@ -38,10 +41,6 @@ body {
     color: var(--ink);
     font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
-}
-
-button {
-    font: inherit;
 }
 
 section {
@@ -77,42 +76,7 @@ p {
     line-height: 1.8;
 }
 
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity .9s ease, transform .9s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* BOTÃO DE MÚSICA */
-
-.audio-button {
-    position: fixed;
-    z-index: 100;
-    top: 20px;
-    right: 20px;
-    border: 1px solid rgba(62,66,56,.25);
-    background: rgba(244,239,229,.9);
-    color: var(--ink);
-    padding: 12px 19px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 12px;
-    letter-spacing: 1px;
-    backdrop-filter: blur(10px);
-    transition: .3s;
-}
-
-.audio-button:hover {
-    background: var(--green-dark);
-    color: white;
-}
-
-/* HERO */
+/* ABERTURA */
 
 .hero {
     min-height: 100vh;
@@ -160,10 +124,25 @@ p {
     line-height: 2;
 }
 
-.hero-symbols {
-    margin-top: 45px;
-    font-size: 28px;
-    letter-spacing: 15px;
+/* BOTÃO DE MÚSICA */
+
+.audio-button {
+    margin-top: 35px;
+    padding: 14px 30px;
+    border: 1px solid var(--green-dark);
+    background: transparent;
+    color: var(--green-dark);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .4s;
+    font-family: inherit;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+.audio-button:hover {
+    background: var(--green-dark);
+    color: white;
 }
 
 .scroll-hint {
@@ -241,7 +220,7 @@ p {
     line-height: 1.8;
 }
 
-/* CONVERSAS DO LIVRO */
+/* CONVERSAS INSPIRADAS NO LIVRO */
 
 .book-moments {
     background: #e9e1d2;
@@ -287,7 +266,6 @@ p {
     background: var(--green-dark);
     color: var(--white);
     text-align: center;
-    position: relative;
 }
 
 .friendship .section-label {
@@ -314,7 +292,7 @@ p {
     color: #e4b59d;
 }
 
-/* PENSAMENTOS */
+/* PEQUENOS PENSAMENTOS */
 
 .little-thoughts {
     background: #dfe5dc;
@@ -430,9 +408,23 @@ footer span {
     color: #e4b59d;
 }
 
+/* ANIMAÇÕES */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: all 1.2s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* RESPONSIVIDADE */
 
 @media(max-width: 800px) {
+
     .characters-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -444,9 +436,11 @@ footer span {
     .gallery-item {
         height: 300px;
     }
+
 }
 
 @media(max-width: 550px) {
+
     section {
         padding: 75px 7%;
     }
@@ -495,32 +489,26 @@ footer span {
         height: 390px;
     }
 
-    .audio-button {
-        top: 12px;
-        right: 12px;
-        padding: 10px 14px;
-    }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- MÚSICA: REPRODUÇÃO SOMENTE MANUAL -->
+<!-- ÁUDIO: NÃO EXISTE AUTOPLAY -->
 
-<audio id="audio" preload="none" loop>
-    <source src="somewhereonlyweknow.mp3" type="audio/mpeg">
-</audio>
-
-<button class="audio-button" id="audioButton" type="button">
-    ♫ Tocar música
-</button>
+<audio id="audio" src="somewhereonlyweknow.mp3" preload="auto"></audio>
 
 <!-- ABERTURA -->
 
-<header class="hero">
+<section class="hero">
+
     <div class="hero-content">
-        <p class="hero-small">Uma pequena homenagem...</p>
+
+        <p class="hero-small">
+            Uma pequena homenagem...
+        </p>
 
         <h1>
             Para <span>Gilmaria.</span>
@@ -531,21 +519,29 @@ footer span {
             e algumas amizades merecem ser lembradas com carinho.
         </p>
 
-        <div class="hero-symbols">
-            🐴 🦊 🐭
-        </div>
+        <!-- BOTÃO ACIONA DIRETAMENTE A FUNÇÃO -->
+
+        <button class="audio-button" onclick="reproduzirAudio()">
+            ♫ Ouvir música
+        </button>
+
     </div>
 
     <div class="scroll-hint">
         CONTINUE A CAMINHADA ↓
     </div>
-</header>
+
+</section>
 
 <!-- INTRODUÇÃO -->
 
-<section class="intro">
-    <div class="container reveal">
-        <p class="section-label">Uma lembrança especial</p>
+<section class="intro reveal">
+
+    <div class="container">
+
+        <p class="section-label">
+            Uma lembrança especial
+        </p>
 
         <h2 class="section-title">
             A beleza de encontrar pessoas pelo <em>caminho.</em>
@@ -566,14 +562,20 @@ footer span {
         <p class="intro-signature">
             Com carinho, Michelle e Radjanio.
         </p>
+
     </div>
+
 </section>
 
 <!-- PERSONAGENS -->
 
-<section class="characters">
-    <div class="container reveal">
-        <p class="section-label">Uma história sobre a vida</p>
+<section class="characters reveal">
+
+    <div class="container">
+
+        <p class="section-label">
+            Uma história sobre a vida
+        </p>
 
         <h2 class="section-title">
             Quatro personagens, tantas coisas para <em>aprender.</em>
@@ -618,22 +620,30 @@ footer span {
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- CONVERSAS INSPIRADAS NO LIVRO -->
 
-<section class="book-moments">
-    <div class="container reveal">
+<section class="book-moments reveal">
 
-        <p class="section-label">Entre uma conversa e outra</p>
+    <div class="container">
+
+        <p class="section-label">
+            Entre uma conversa e outra
+        </p>
 
         <h2 class="section-title">
             Algumas das maiores descobertas acontecem durante a <em>caminhada.</em>
         </h2>
 
         <div class="book-dialogue">
-            <p class="dialogue-label">O menino e a raposa</p>
+
+            <p class="dialogue-label">
+                O menino e a raposa
+            </p>
 
             <p class="dialogue-text">
                 O menino queria entender o que fazia uma amizade
@@ -647,10 +657,14 @@ footer span {
                 A amizade acontece quando dedicamos tempo,
                 atenção e carinho a essa pessoa.
             </p>
+
         </div>
 
         <div class="book-dialogue">
-            <p class="dialogue-label">O menino e o cavalo</p>
+
+            <p class="dialogue-label">
+                O menino e o cavalo
+            </p>
 
             <p class="dialogue-text">
                 Em meio às dúvidas sobre o futuro, o cavalo
@@ -663,10 +677,14 @@ footer span {
                 Também existe coragem em reconhecer nossas
                 dificuldades e permitir que alguém caminhe conosco.
             </p>
+
         </div>
 
         <div class="book-dialogue">
-            <p class="dialogue-label">O menino e a toupeira</p>
+
+            <p class="dialogue-label">
+                O menino e a toupeira
+            </p>
 
             <p class="dialogue-text">
                 Enquanto a caminhada acontece, a toupeira
@@ -680,17 +698,22 @@ footer span {
                 Algumas vezes, ela está escondida nas coisas
                 mais simples.
             </p>
+
         </div>
 
     </div>
+
 </section>
 
 <!-- AMIZADE -->
 
-<section class="friendship">
-    <div class="container reveal">
+<section class="friendship reveal">
 
-        <p class="section-label">Sobre compartilhar o caminho</p>
+    <div class="container">
+
+        <p class="section-label">
+            Sobre compartilhar o caminho
+        </p>
 
         <h2 class="section-title">
             Porque a vida fica mais bonita quando temos boas <em>companhias.</em>
@@ -714,14 +737,18 @@ footer span {
         </p>
 
     </div>
+
 </section>
 
-<!-- PENSAMENTOS -->
+<!-- PEQUENOS PENSAMENTOS -->
 
-<section class="little-thoughts">
-    <div class="container reveal">
+<section class="little-thoughts reveal">
 
-        <p class="section-label">Pequenos pensamentos</p>
+    <div class="container">
+
+        <p class="section-label">
+            Pequenos pensamentos
+        </p>
 
         <h2 class="section-title">
             Para guardar no <em>coração.</em>
@@ -770,15 +797,20 @@ footer span {
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- GALERIA -->
 
-<section class="gallery">
-    <div class="container reveal">
+<section class="gallery reveal">
 
-        <p class="section-label">Algumas lembranças</p>
+    <div class="container">
+
+        <p class="section-label">
+            Algumas lembranças
+        </p>
 
         <h2 class="section-title">
             Momentos que merecem ser <em>guardados.</em>
@@ -804,15 +836,20 @@ footer span {
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- MENSAGEM FINAL -->
 
-<section class="final-message">
-    <div class="container reveal">
+<section class="final-message reveal">
 
-        <p class="section-label">Antes de terminar...</p>
+    <div class="container">
+
+        <p class="section-label">
+            Antes de terminar...
+        </p>
 
         <h2 class="section-title">
             Que a sua caminhada seja sempre repleta de <em>coisas bonitas.</em>
@@ -848,75 +885,65 @@ footer span {
         </div>
 
     </div>
+
 </section>
 
+<!-- RODAPÉ -->
+
 <footer>
+
     FEITO COM <span>CARINHO</span> PARA GILMARIA.
+
     <br><br>
+
     Que a caminhada nunca perca sua beleza.
+
 </footer>
 
 <script>
-// MÚSICA: SOMENTE REPRODUÇÃO MANUAL
 
-const audio = document.getElementById('audio');
-const audioButton = document.getElementById('audioButton');
+// ÁUDIO
+// REPRODUÇÃO EXCLUSIVAMENTE MANUAL
 
-// Nenhuma reprodução automática é iniciada.
-// A música só toca após o clique no botão.
+const audio = document.getElementById("audio");
 
-audioButton.addEventListener('click', async () => {
+function reproduzirAudio() {
 
-    if (audio.paused) {
+    audio.currentTime = 0;
 
-        try {
-            await audio.play();
-            audioButton.textContent = '♫ Pausar música';
+    audio.play().catch(() => {
+        console.log("Não foi possível reproduzir o áudio.");
+    });
 
-        } catch (error) {
-            console.error('Erro ao reproduzir música:', error);
-            audioButton.textContent = '♫ Tentar novamente';
-        }
+}
 
-    } else {
-
-        audio.pause();
-        audioButton.textContent = '♫ Tocar música';
-
-    }
-
-});
-
-// Atualiza o botão caso a reprodução seja interrompida.
-
-audio.addEventListener('pause', () => {
-    audioButton.textContent = '♫ Tocar música';
-});
-
-audio.addEventListener('play', () => {
-    audioButton.textContent = '♫ Pausar música';
-});
 
 // ANIMAÇÕES AO ROLAR A PÁGINA
+
+const elementos = document.querySelectorAll(".reveal");
 
 const observer = new IntersectionObserver((entries) => {
 
     entries.forEach(entry => {
 
         if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+
+            entry.target.classList.add("active");
+
             observer.unobserve(entry.target);
+
         }
 
     });
 
 }, {
-    threshold: 0.12
+    threshold: 0.15
 });
 
-document.querySelectorAll('.reveal').forEach(element => {
-    observer.observe(element);
+elementos.forEach(elemento => {
+    observer.observe(elemento);
 });
+
 </script>
 
 </body>
